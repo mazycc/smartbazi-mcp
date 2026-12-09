@@ -1,0 +1,51 @@
+{
+  "name": "smartbazi-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic astronomical BaZi (Four Pillars of Destiny / 八字排盤) MCP server with True Solar Time, automatic historical IANA DST, Hidden Stems, Ten Gods, Da Yun, and Compatibility.",
+  "license": "MIT",
+  "author": "SmartBaZi <support@smartbazi.com>",
+  "homepage": "https://smartbazi.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mazycc/smartbazi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mazycc/smartbazi-mcp/issues"
+  },
+  "main": "./dist/server.js",
+  "bin": {
+    "smartbazi-mcp": "./dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "node --test tests/mcp-stdio.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "bazi",
+    "four-pillars",
+    "chinese-astrology",
+    "true-solar-time",
+    "solar-terms",
+    "day-master",
+    "da-yun"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "lunar-typescript": "^1.8.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.10",
+    "typescript": "^5.9.3"
+  }
+}
