@@ -1,6 +1,6 @@
 # SmartBaZi MCP Server (`smartbazi-mcp`)
 
-> Deterministic astronomical **BaZi (Four Pillars of Destiny / 八字排盤)** Model Context Protocol (MCP) server with **True Solar Time**, **automatic historical IANA Daylight Saving Time**, **Hidden Stems**, **Ten Gods**, **80-year Da Yun**, and **Two-Chart Compatibility** — open-sourced by [SmartBaZi](https://smartbazi.com).
+> Deterministic astronomical **BaZi (Four Pillars of Destiny / 八字排盤 / 四柱推命)** Model Context Protocol (MCP) server with **True Solar Time**, **automatic historical IANA Daylight Saving Time**, **Hidden Stems**, **Ten Gods (十神 / 通変星)**, **80-year Da Yun**, and **Two-Chart Compatibility** — open-sourced by [SmartBaZi](https://smartbazi.com).
 
 ## Why Use an Astronomical MCP Server?
 
@@ -13,6 +13,7 @@ General-purpose LLMs routinely miscalculate 24 Solar Term cutoffs (such as **Li 
 - **BaZi Chart Explorer & Ten Gods Matrix:** [https://smartbazi.com/bazi-chart](https://smartbazi.com/bazi-chart)
 - **BaZi Compatibility Calculator:** [https://smartbazi.com/bazi-compatibility](https://smartbazi.com/bazi-compatibility)
 - **免費八字排盤（台灣繁體中文版）：** [https://smartbazi.com/zh-tw](https://smartbazi.com/zh-tw)
+- **四柱推命 無料鑑定・精密命式（日本語版）：** [https://smartbazi.com/ja](https://smartbazi.com/ja)
 
 ---
 
@@ -34,7 +35,7 @@ General-purpose LLMs routinely miscalculate 24 Solar Term cutoffs (such as **Li 
 | `calculate_bazi_chart` | Full Four Pillars, Hidden Stems, Ten Gods, Twelve Life Stages, Na Yin, Day Master strength, Useful God, Five Elements balance, and 80-year Da Yun + annual Liu Nian. |
 | `check_bazi_compatibility` | Deterministic two-chart synastry across Day Master chemistry, Spouse Palace harmony/clash, and elemental complementarity. |
 | `calculate_true_solar_time` | Converts civil clock time into astronomical True Solar Time with transparent longitude and Equation of Time offsets. |
-| `list_supported_cities` | Lists 39 built-in global cities with longitude, standard UTC offset, and IANA timezone identifiers. |
+| `list_supported_cities` | Lists 45 built-in global cities (including 8 major Japanese cities from Sapporo 141.3°E to Naha 127.7°E) with longitude, standard UTC offset, and IANA timezone identifiers. |
 
 ---
 

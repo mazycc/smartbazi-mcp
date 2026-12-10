@@ -71,9 +71,10 @@ export interface PillarDetail {
   stemTenGod: TenGodMeta | null; // null on Day Pillar (Day Master itself)
   hiddenStems: HiddenStemDetail[];
   lifeStage: LifeStageMeta;
-  naYin: { zhTw: string; en: string };
+  naYin: { zhTw: string; ja: string; en: string };
   zodiacEn: string;
   zodiacZhTw: string;
+  zodiacJa: string;
 }
 
 export interface ElementBreakdownItem {
@@ -120,14 +121,19 @@ export interface DayMasterAnalysis {
   polarity: "yang" | "yin";
   enName: string;
   zhTwName: string;
+  jaName: string;
+  jaReading: string;
   archetypeEn: string;
   archetypeZhTw: string;
+  archetypeJa: string;
   summaryEn: string;
   summaryZhTw: string;
+  summaryJa: string;
   strengthScore: number; // 0..100 support ratio
   strengthTier: StrengthTier;
   strengthLabelEn: string;
   strengthLabelZhTw: string;
+  strengthLabelJa: string;
   deLing: boolean;
   deDi: boolean;
   deShi: boolean;
@@ -135,6 +141,7 @@ export interface DayMasterAnalysis {
   unfavorableElements: ElementKey[];
   reasoningEn: string;
   reasoningZhTw: string;
+  reasoningJa: string;
 }
 
 export interface BaZiChartResult {
@@ -142,8 +149,10 @@ export interface BaZiChartResult {
     solarDateFormatted: string;
     lunarDateZhTw: string;
     lunarDateEn: string;
+    lunarDateJa: string;
     zodiacEn: string;
     zodiacZhTw: string;
+    zodiacJa: string;
     gender: Gender;
     unknownHour: boolean;
     useTrueSolarTime: boolean;
@@ -208,6 +217,7 @@ function buildPillar(
     naYin: getNaYin(stem, branch),
     zodiacEn: branchInfo.zodiacEn,
     zodiacZhTw: branchInfo.zodiacZhTw,
+    zodiacJa: branchInfo.zodiacJa,
   };
 }
 
@@ -512,26 +522,32 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
   let strengthTier: StrengthTier;
   let strengthLabelEn: string;
   let strengthLabelZhTw: string;
+  let strengthLabelJa: string;
   if (strengthScore >= 62) {
     strengthTier = "very-strong";
     strengthLabelEn = "Very Strong Day Master";
     strengthLabelZhTw = "身極旺（從強偏旺）";
+    strengthLabelJa = "極身強（日干が非常に強い）";
   } else if (strengthScore >= 54) {
     strengthTier = "strong";
     strengthLabelEn = "Strong Day Master";
     strengthLabelZhTw = "身強（日主偏旺）";
+    strengthLabelJa = "身強（日干が強い）";
   } else if (strengthScore >= 46) {
     strengthTier = "balanced";
     strengthLabelEn = "Balanced Day Master";
     strengthLabelZhTw = "中和（五行相對平衡）";
+    strengthLabelJa = "中和（五行バランス良好）";
   } else if (strengthScore >= 38) {
     strengthTier = "weak";
     strengthLabelEn = "Weak Day Master";
     strengthLabelZhTw = "身弱（日主偏弱）";
+    strengthLabelJa = "身弱（日干がやや弱い）";
   } else {
     strengthTier = "very-weak";
     strengthLabelEn = "Very Weak Day Master";
     strengthLabelZhTw = "身偏弱（亟需生扶）";
+    strengthLabelJa = "極身弱（生扶が必要）";
   }
 
   let favorableElements: ElementKey[];
@@ -560,8 +576,10 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
 
   const favEn = favorableElements.map((e) => ELEMENTS[e].en).join(" & ");
   const favZh = favorableElements.map((e) => ELEMENTS[e].zhTw).join("、");
+  const favJa = favorableElements.map((e) => ELEMENTS[e].ja).join("・");
   const unfavEn = unfavorableElements.map((e) => ELEMENTS[e].en).join(" & ");
   const unfavZh = unfavorableElements.map((e) => ELEMENTS[e].zhTw).join("、");
+  const unfavJa = unfavorableElements.map((e) => ELEMENTS[e].ja).join("・");
 
   const reasoningEn =
     strengthTier === "strong" || strengthTier === "very-strong"
@@ -576,6 +594,13 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
       : strengthTier === "weak" || strengthTier === "very-weak"
         ? `你的日主為「${dmInfo.zhTwName}」，在四柱中生扶比重約為 ${strengthScore}%（${deLing ? "雖得月令相助但外圍消耗較多" : "失令偏弱，外圍財官食傷耗洩較大"}）。命局喜見「${favZh}」作為喜用神生扶補氣、穩固根基，遇「${unfavZh}」過旺之年份則宜保守節奏、善用團隊協作。`
         : `你的日主為「${dmInfo.zhTwName}」，四柱生扶與剋洩比重為 ${strengthScore}%，落在難得的中和區間。命局調候重點在於補足偏少的「${favZh}」，讓五行流通有情，大運流年切換時更能平穩借勢。`;
+
+  const reasoningJa =
+    strengthTier === "strong" || strengthTier === "very-strong"
+      ? `あなたの日干は「${dmInfo.jaName}」です。月令と命式全体の生扶バランスは ${strengthScore}%（${deLing ? "月令を得て勢いあり" : "地支の通根や比劫・印星に支えられる配置"}）で、エネルギーに満ちた身強タイプです。余剰な力を「${favJa}」の五行（喜神・用神）へ流して表現や成果へつなげるのが開運の鍵となり、「${unfavJa}」が過多になる時期は柔軟な調整を意識すると安定します。`
+      : strengthTier === "weak" || strengthTier === "very-weak"
+        ? `あなたの日干は「${dmInfo.jaName}」です。命式全体における生扶の比重は約 ${strengthScore}%（${deLing ? "月令の助けはあるものの外からの消耗が多め" : "月令を外れており財・官・食傷による消耗が大きめ"}）の身弱タイプです。「${favJa}」の五行（喜神・用神）で日干を補い土台を固めることで本来の力を発揮しやすく、「${unfavJa}」が強まる年は無理をせず周囲との協働を活かすのが得策です。`
+        : `あなたの日干は「${dmInfo.jaName}」です。生扶と消耗のバランスが ${strengthScore}% と理想的な中和ゾーンに位置しています。命式内で控えめな「${favJa}」を適度に補うことで五行の循環が整い、大運や年運の切り替わりにもしなやかに対応できます。`;
 
   // 7. 10-Year Da Yun Luck Pillars & Annual Luck (Liu Nian)
   const yun = astroEightChar.getYun(input.gender === "male" ? 1 : 0);
@@ -638,8 +663,10 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
         : formatDateTime(tst.civilTime),
       lunarDateZhTw: `農曆 ${lunarYearNum} 年 ${lunarMonthStr}月${lunarDayStr}`,
       lunarDateEn: `Lunar ${lunarYearNum} · ${Math.abs(localLunar.getMonth())}${localLunar.getMonth() < 0 ? " (Leap)" : ""}/${localLunar.getDay()}`,
+      lunarDateJa: `旧暦 ${lunarYearNum}年 ${localLunar.getMonth() < 0 ? "閏" : ""}${Math.abs(localLunar.getMonth())}月${localLunar.getDay()}日`,
       zodiacEn: yearPillar.zodiacEn,
       zodiacZhTw: yearPillar.zodiacZhTw,
+      zodiacJa: yearPillar.zodiacJa,
       gender: input.gender,
       unknownHour,
       useTrueSolarTime: input.useTrueSolarTime,
@@ -663,14 +690,19 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
       polarity: dmInfo.polarity,
       enName: dmInfo.enName,
       zhTwName: dmInfo.zhTwName,
+      jaName: dmInfo.jaName,
+      jaReading: dmInfo.jaReading,
       archetypeEn: dmInfo.archetypeEn,
       archetypeZhTw: dmInfo.archetypeZhTw,
+      archetypeJa: dmInfo.archetypeJa,
       summaryEn: dmInfo.summaryEn,
       summaryZhTw: dmInfo.summaryZhTw,
+      summaryJa: dmInfo.summaryJa,
       strengthScore,
       strengthTier,
       strengthLabelEn,
       strengthLabelZhTw,
+      strengthLabelJa,
       deLing,
       deDi,
       deShi,
@@ -678,6 +710,7 @@ export function calculateBaZiChart(input: BaZiInput): BaZiChartResult {
       unfavorableElements,
       reasoningEn,
       reasoningZhTw,
+      reasoningJa,
     },
     fiveElements,
     luckMeta: {

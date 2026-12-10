@@ -1,7 +1,7 @@
 {
   "name": "smartbazi-mcp",
-  "version": "1.0.0",
-  "description": "Deterministic astronomical BaZi (Four Pillars of Destiny / 八字排盤) MCP server with True Solar Time, automatic historical IANA DST, Hidden Stems, Ten Gods, Da Yun, and Compatibility.",
+  "version": "1.0.1",
+  "description": "Deterministic astronomical BaZi (Four Pillars of Destiny / 八字排盤 / 四柱推命) MCP server with True Solar Time, automatic historical IANA DST, Hidden Stems, Ten Gods, Da Yun, and Compatibility.",
   "license": "MIT",
   "author": "SmartBaZi <support@smartbazi.com>",
   "homepage": "https://smartbazi.com",
@@ -36,7 +36,8 @@
     "true-solar-time",
     "solar-terms",
     "day-master",
-    "da-yun"
+    "da-yun",
+    "shichu-suimei"
   ],
   "engines": {
     "node": ">=18.0.0"

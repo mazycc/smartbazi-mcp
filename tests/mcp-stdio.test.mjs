@@ -78,10 +78,17 @@ describe("smartbazi-mcp compiled stdio JSON-RPC server", () => {
           arguments: { year: 2023, month: 2, day: 29, gender: "female" },
         },
       },
+      {
+        jsonrpc: "2.0",
+        id: 7,
+        method: "tools/call",
+        params: { name: "list_supported_cities", arguments: {} },
+      },
     ]);
 
-    assert.equal(replies.length, 6);
+    assert.equal(replies.length, 7);
     assert.equal(replies[0].result.serverInfo.name, "smartbazi-mcp");
+    assert.equal(replies[0].result.serverInfo.version, "1.0.1");
     assert.deepEqual(replies[1].result, {});
     assert.equal(replies[2].result.tools.length, 4);
 
@@ -94,5 +101,10 @@ describe("smartbazi-mcp compiled stdio JSON-RPC server", () => {
     assert.ok(compat.overallScore >= 60 && compat.overallScore <= 98);
 
     assert.equal(replies[5].result.isError, true);
+
+    const cities = JSON.parse(replies[6].result.content[0].text);
+    assert.equal(cities.length, 45);
+    assert.ok(cities.some((c) => c.id === "sapporo" && c.nameJa === "札幌"));
+    assert.ok(cities.some((c) => c.id === "naha" && c.nameJa.includes("那覇")));
   });
 });

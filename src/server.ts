@@ -11,7 +11,7 @@ import {
 
 const SERVER_INFO = {
   name: "smartbazi-mcp",
-  version: "1.0.0",
+  version: "1.0.1",
 };
 
 const TOOLS = [
@@ -116,7 +116,7 @@ const TOOLS = [
   {
     name: "list_supported_cities",
     description:
-      "Returns the built-in directory of 39 global cities with geographic longitude, standard UTC offset, and IANA timezone identifier.",
+      "Returns the built-in directory of 45 global cities (including 8 major Japanese cities from Sapporo to Naha) with geographic longitude, standard UTC offset, and IANA timezone identifier.",
     inputSchema: {
       type: "object",
       properties: {},
