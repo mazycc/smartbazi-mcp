@@ -1,5 +1,7 @@
 # SmartBaZi MCP Server (`smartbazi-mcp`)
 
+[![smartbazi-mcp MCP server](https://glama.ai/mcp/servers/mazycc/smartbazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mazycc/smartbazi-mcp)
+
 > Deterministic astronomical **BaZi (Four Pillars of Destiny / 八字排盤 / 四柱推命)** Model Context Protocol (MCP) server with **True Solar Time**, **automatic historical IANA Daylight Saving Time**, **Hidden Stems**, **Ten Gods (十神 / 通変星)**, **80-year Da Yun**, and **Two-Chart Compatibility** — open-sourced by [SmartBaZi](https://smartbazi.com).
 
 ## Why Use an Astronomical MCP Server?
@@ -67,6 +69,15 @@ npm test
 docker build -t smartbazi-mcp .
 docker run -i --rm smartbazi-mcp
 ```
+
+---
+
+## Glama MCP Server Listing
+
+This server is listed on [Glama (`mazycc/smartbazi-mcp`)](https://glama.ai/mcp/servers/mazycc/smartbazi-mcp), where you can:
+
+- browse the server's 4 tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
