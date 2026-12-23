@@ -1,5 +1,7 @@
 # SmartBaZi MCP Server (`smartbazi-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mazycc-smartbazi-mcp-ad4bf24b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mazycc-smartbazi-mcp-ad4bf24b)
+
 [![smartbazi-mcp MCP server](https://glama.ai/mcp/servers/mazycc/smartbazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mazycc/smartbazi-mcp)
 
 > Deterministic astronomical **BaZi (Four Pillars of Destiny / 八字排盤 / 四柱推命)** Model Context Protocol (MCP) server with **True Solar Time**, **automatic historical IANA Daylight Saving Time**, **Hidden Stems**, **Ten Gods (十神 / 通変星)**, **80-year Da Yun**, and **Two-Chart Compatibility** — open-sourced by [SmartBaZi](https://smartbazi.com).
